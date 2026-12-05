@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaúdeFácil — Pré-Agendamento e Triagem Comunitária</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="brand-logo">+</div>
+        <div>
+          <h1 class="brand-title">SaúdeFácil</h1>
+          <p class="brand-subtitle">Pré-Agendamento e Triagem Comunitária</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#como-funciona" class="nav-link hide-mobile">Como funciona</a>
+        <a href="#consultar" class="btn-nav">Meu Protocolo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner Principal -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Projeto de Extensão Universitária • Acesso Gratuito</span>
+      <h2 class="hero-title">Solicite seu atendimento sem precisar enfrentar filas de madrugada.</h2>
+      <p class="hero-text">
+        Escolha a unidade mais próxima, informe o tipo de atendimento e receba a lista exata de documentos junto com seu protocolo de pré-agendamento.
+      </p>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal -->
+  <main class="container main-content">
+
+    <!-- Formulário de Pré-Agendamento -->
+    <section id="agendamento" class="card">
+      <h3 class="section-title">1. Faça sua pré-triagem online</h3>
+      <p class="section-subtitle">Preencha os dados básicos abaixo. Leva menos de 2 minutos.</p>
+
+      <form id="formAgendamento" class="form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" required placeholder="Ex.: Maria da Silva" />
+          </div>
+
+          <div class="form-group">
+            <label for="telefone">WhatsApp / Telefone *</label>
+            <input type="tel" id="telefone" required placeholder="(94) 99999-9999" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="bairro">Bairro onde mora *</label>
+            <input type="text" id="bairro" required placeholder="Ex.: Cidade Nova" />
+          </div>
+
+          <div class="form-group">
+            <label for="unidade">Unidade de Atendimento *</label>
+            <select id="unidade" required>
+              <option value="">Selecione a unidade...</option>
+              <option value="UBS Cidade Nova">UBS Cidade Nova</option>
+              <option value="UBS Rio Verde">UBS Rio Verde</option>
+              <option value="UBS Liberdade">UBS Liberdade</option>
+              <option value="Clínica-Escola UEPA">Clínica-Escola / Ação Comunitária UEPA</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="servico">Qual atendimento você precisa? *</label>
+          <select id="servico" required>
+            <option value="">Escolha o tipo de atendimento...</option>
+            <option value="clinico">Consulta Médica / Clínico Geral</option>
+            <option value="cronicos">Acompanhamento Hipertensão / Diabetes (HIPERDIA)</option>
+            <option value="prenatal">Pré-Natal / Saúde da Mulher</option>
+            <option value="vacina">Vacinação / Atualização de Caderneta</option>
+            <option value="curativo">Curativos / Retirada de Pontos</option>
+            <option value="fisioterapia">Fisioterapia / Reabilitação</option>
+          </select>
+        </div>
+
+        <!-- Caixa Dinâmica de Documentos -->
+        <div id="boxDocumentos" class="alert-docs hidden">
+          <p class="alert-docs-title">Documentos necessários para este atendimento:</p>
+          <ul id="listaDocumentos"></ul>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="dataPreferencia">Data de preferência *</label>
+            <input type="date" id="dataPreferencia" required />
+          </div>
+
+          <div class="form-group">
+            <label for="turno">Turno preferido *</label>
+            <select id="turno" required>
+              <option value="Manhã (07h30 às 11h30)">Manhã (07h30 às 11h30)</option>
+              <option value="Tarde (13h30 às 17h30)">Tarde (13h30 às 17h30)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkbox-box">
+          <input type="checkbox" id="prioritario" />
+          <label for="prioritario">
+            <strong>Atendimento prioritário</strong> (idoso 60+, gestante, lactante, pessoa com deficiência ou criança de colo).
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="observacao">Sintomas ou observação breve (opcional)</label>
+          <textarea id="observacao" rows="2" placeholder="Ex.: Preciso renovar receita de pressão alta..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Gerar Protocolo de Pré-Agendamento</button>
+      </form>
+    </section>
+
+    <!-- Comprovante / Protocolo Gerado -->
+    <section id="resultadoProtocolo" class="card card-highlight hidden">
+      <div class="protocolo-header">
+        <div>
+          <span class="protocolo-label">Solicitação Registrada</span>
+          <h3 class="protocolo-codigo" id="codigoProtocolo">#SF-2026-0000</h3>
+        </div>
+        <span class="status-badge">Aguardando confirmação da recepção</span>
+      </div>
+
+      <div class="grid-2 protocolo-detalhes" id="detalhesProtocolo"></div>
+
+      <div class="info-box">
+        <strong>Próximo passo:</strong> Guarde o número do seu protocolo. A equipe da unidade confirmará o horário exato pelo WhatsApp informado.
+      </div>
+
+      <div class="btn-group">
+        <button type="button" id="btnImprimir" class="btn-dark">Salvar / Imprimir Comprovante</button>
+        <button type="button" id="btnNovo" class="btn-secondary">Fazer outra solicitação</button>
+      </div>
+    </section>
+
+    <!-- Consulta Rápida de Protocolo -->
+    <section id="consultar" class="card">
+      <h3 class="section-title">2. Já solicitou? Consulte seu protocolo</h3>
+      <p class="section-subtitle">Digite o código recebido para verificar o status.</p>
+
+      <div class="search-row">
+        <input type="text" id="inputBuscaProtocolo" placeholder="Ex.: SF-2026-4821" />
+        <button type="button" id="btnBuscarProtocolo" class="btn-primary btn-inline">Consultar</button>
+      </div>
+      <div id="retornoBusca" class="search-result"></div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="grid-3">
+      <div class="step-card">
+        <span class="step-number">01. Escolha</span>
+        <p>Selecione a unidade de saúde e o tipo de atendimento sem sair de casa.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">02. Prepare-se</span>
+        <p>Veja na hora os documentos obrigatórios para não perder a viagem.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-number">03. Confirme</span>
+        <p>Receba a confirmação do horário pela equipe de triagem via WhatsApp.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>Projeto de Extensão Universitária — Engenharia de Software (UEPA)</p>
+      <p>Protótipo funcional • Dados protegidos conforme a LGPD</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
